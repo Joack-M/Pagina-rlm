@@ -6,6 +6,28 @@
 <title>rlm | Soluciones Tecnológicas</title>
 <meta name="description" content="Soporte IT, redes, seguridad, domótica e infraestructura para empresas en Santa Fe, Entre Ríos, Buenos Aires y CABA.">
 <meta name="theme-color" content="#060912">
+<link rel="canonical" href="https://rlm.com.ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rlm">
+<meta property="og:title" content="rlm | Soluciones Tecnológicas">
+<meta property="og:description" content="Soporte IT, redes, seguridad e infraestructura para empresas y pymes en Santa Fe, Entre Ríos, Buenos Aires y CABA.">
+<meta property="og:url" content="https://rlm.com.ar/">
+<meta property="og:image" content="https://rlm.com.ar/img/favicon.png">
+<meta property="og:locale" content="es_AR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "rlm",
+  "url": "https://rlm.com.ar/",
+  "logo": "https://rlm.com.ar/img/favicon.png",
+  "email": "info@rlm.com.ar",
+  "telephone": "+5491140544626",
+  "description": "Soporte IT, redes, seguridad e infraestructura para empresas y pymes.",
+  "areaServed": ["Santa Fe", "Entre Ríos", "Buenos Aires", "CABA"],
+  "priceRange": "$$"
+}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="256x256" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
@@ -249,17 +271,34 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
 .sum-lines li{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
 .sum-lines li span:last-child{font-family:var(--mono);color:var(--text);white-space:nowrap}
 .sum-lines .empty{color:var(--dim);font-style:italic}
+.sum-lines li.disc{color:var(--green)}
+.sum-lines li.disc span:last-child{color:var(--green)}
+.sum-lines li.sub{border-top:1px dashed var(--line-2);padding-top:10px}
 .sum-total{border-top:1px solid var(--line-2);padding-top:18px;margin-bottom:22px}
 .sum-total small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 .sum-total strong{display:block;font-family:var(--display);font-weight:700;font-size:2.4rem;letter-spacing:-.03em;line-height:1.1}
 .sum-total strong em{font-style:normal;font-size:1rem;color:var(--muted);font-weight:500}
 .sum-min{font-size:.78rem;color:var(--cyan);margin-top:6px;display:none}
 .sum-min.show{display:block}
+.sum-hrs{color:var(--text)}
 .calc-sum .btn{width:100%}
 .calc-sum .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .calc-note{font-size:.76rem;color:var(--dim);margin-top:14px;line-height:1.5}
 .calc-reset{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:.75rem;cursor:pointer;margin-top:12px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .calc-reset:hover{color:var(--text)}
+.calc-toggle{margin-top:-24px;padding-left:252px}
+@media (max-width:820px){.calc-toggle{padding-left:0;margin-top:-20px}}
+.calc-toggle .btn{padding:14px 22px}
+.calc-chev{transition:transform .25s}
+#calcBtn[aria-expanded="true"] .calc-chev{transform:rotate(180deg)}
+.calc-wrap{margin-top:28px;animation:calcIn .35s ease}
+@keyframes calcIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.calc-group{padding:14px 24px;border-top:1px solid var(--line);background:rgba(6,9,18,.5);font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.03em}
+.calc-proj{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-2)}
+.calc-proj h4{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.calc-proj p{font-size:.86rem;color:var(--muted);margin-bottom:10px}
+.go2{font-family:var(--mono);font-size:.8rem;color:var(--cyan)}
+.go2:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Diálogo de correo */
 .mail-dlg{margin:auto;border:1px solid var(--line-2);border-radius:20px;padding:0;width:min(420px,calc(100% - 32px));
@@ -460,14 +499,23 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       <div>
         <h2>Calculá tu abono <span class="muted">mensual.</span></h2>
         <p class="sec-sub">Elegí qué necesitás y cuántos equipos o usuarios tenés. Es un valor de referencia: el presupuesto final lo armamos después de ver tu infraestructura.</p>
+        <p class="sec-sub" style="margin-top:8px;font-size:.95rem">Descuentos de hasta 10% por cantidad y hasta 5% por combinar servicios, con un máximo de 15%. Precios sin IVA.</p>
       </div>
     </div>
 
-    <div class="calc rv" id="calc">
+    <div class="calc-toggle rv">
+      <button type="button" class="btn btn-blue" id="calcBtn" aria-expanded="false" aria-controls="calcWrap">
+        <span id="calcBtnTxt">Abrir cotizador</span>
+        <svg class="ico calc-chev" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div id="calcWrap" class="calc-wrap" hidden>
+    <div class="calc" id="calc">
       <div class="calc-list">
       <div class="calc-row" data-id="m365">
         <span class="ci2"><svg class="ico"><use href="#i-mail"/></svg></span>
-        <div class="calc-info"><h3>Administración Microsoft 365 / Google Workspace</h3><p>Altas y bajas, licencias, seguridad y soporte de correo.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Administración Microsoft 365 / Google Workspace</h3><p>Altas y bajas, licencias, seguridad y soporte de correo.</p><div class="pu" data-pu>$ 9.900 por usuario / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Administración Microsoft 365 / Google Workspace">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de usuarios: Administración Microsoft 365 / Google Workspace">
@@ -476,7 +524,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="pc">
         <span class="ci2"><svg class="ico"><use href="#i-monitor"/></svg></span>
-        <div class="calc-info"><h3>Mantenimiento de PCs y notebooks</h3><p>Mantenimiento preventivo, actualizaciones y soporte.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Mantenimiento de PCs y notebooks</h3><p>Mantenimiento preventivo, actualizaciones y soporte.</p><div class="pu" data-pu>$ 31.200 por equipo / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Mantenimiento de PCs y notebooks">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de equipos: Mantenimiento de PCs y notebooks">
@@ -485,7 +533,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="srv">
         <span class="ci2"><svg class="ico"><use href="#i-server"/></svg></span>
-        <div class="calc-info"><h3>Gestión de servidores</h3><p>Físicos o virtuales: monitoreo, actualizaciones y usuarios.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Gestión de servidores</h3><p>Físicos o virtuales: monitoreo, actualizaciones y usuarios.</p><div class="pu" data-pu>$ 198.400 por servidor / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Gestión de servidores">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de servidores: Gestión de servidores">
@@ -494,7 +542,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="bkp">
         <span class="ci2"><svg class="ico"><use href="#i-db"/></svg></span>
-        <div class="calc-info"><h3>Backups gestionados</h3><p>Copias automáticas y verificación periódica.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Backups gestionados</h3><p>Copias automáticas y verificación periódica.</p><div class="pu" data-pu>$ 24.800 por equipo / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Backups gestionados">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de equipos: Backups gestionados">
@@ -503,7 +551,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="red">
         <span class="ci2"><svg class="ico"><use href="#i-network"/></svg></span>
-        <div class="calc-info"><h3>Soporte de red</h3><p>Router, switches, Wi-Fi y VPN.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Soporte de red</h3><p>Router, switches, Wi-Fi y VPN.</p><div class="pu" data-pu>$ 148.800 por sede / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Soporte de red">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de sedes: Soporte de red">
@@ -512,20 +560,39 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="cam">
         <span class="ci2"><svg class="ico"><use href="#i-shield"/></svg></span>
-        <div class="calc-info"><h3>Mantenimiento de cámaras y alarmas</h3><p>Revisión de equipos, grabación y acceso remoto.</p><div class="pu" data-pu></div></div>
+        <div class="calc-info"><h3>Mantenimiento de cámaras y alarmas</h3><p>Revisión de equipos, grabación y acceso remoto.</p><div class="pu" data-pu>$ 4.500 por cámara / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Mantenimiento de cámaras y alarmas">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de cámaras: Mantenimiento de cámaras y alarmas">
           <button type="button" data-d="1" aria-label="Agregar uno: Mantenimiento de cámaras y alarmas">+</button>
         </div>
       </div>
-      <div class="calc-row" data-id="esp">
-        <span class="ci2"><svg class="ico"><use href="#i-arrow"/></svg></span>
-        <div class="calc-info"><h3>Horas para situaciones específicas</h3><p>Urgencias, trabajos fuera de horario o proyectos puntuales. Se cobran solo si se usan.</p><div class="pu" data-pu></div></div>
+      <div class="calc-group">Horas sueltas · se cobran solo si se usan, sin descuentos</div>
+      <div class="calc-row" data-id="hrem">
+        <span class="ci2"><svg class="ico"><use href="#i-monitor"/></svg></span>
+        <div class="calc-info"><h3>Hora de soporte remoto</h3><p>Por acceso remoto, en horario hábil.</p><div class="pu" data-pu>$ 60.000 por hora</div></div>
         <div class="step-in">
-          <button type="button" data-d="-1" aria-label="Quitar una hora: situaciones específicas">−</button>
-          <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de horas: situaciones específicas">
-          <button type="button" data-d="1" aria-label="Agregar una hora: situaciones específicas">+</button>
+          <button type="button" data-d="-1" aria-label="Quitar una hora: Hora de soporte remoto">−</button>
+          <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de horas: Hora de soporte remoto">
+          <button type="button" data-d="1" aria-label="Agregar una hora: Hora de soporte remoto">+</button>
+        </div>
+      </div>
+      <div class="calc-row" data-id="hpre">
+        <span class="ci2"><svg class="ico"><use href="#i-pin"/></svg></span>
+        <div class="calc-info"><h3>Hora de soporte presencial</h3><p>Visita en el lugar, en horario hábil.</p><div class="pu" data-pu>$ 80.000 por hora</div></div>
+        <div class="step-in">
+          <button type="button" data-d="-1" aria-label="Quitar una hora: Hora de soporte presencial">−</button>
+          <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de horas: Hora de soporte presencial">
+          <button type="button" data-d="1" aria-label="Agregar una hora: Hora de soporte presencial">+</button>
+        </div>
+      </div>
+      <div class="calc-row" data-id="hurg">
+        <span class="ci2"><svg class="ico"><use href="#i-shield"/></svg></span>
+        <div class="calc-info"><h3>Hora de urgencia o fuera de horario</h3><p>Problemas críticos, noches, fines de semana y feriados.</p><div class="pu" data-pu>$ 130.000 por hora</div></div>
+        <div class="step-in">
+          <button type="button" data-d="-1" aria-label="Quitar una hora: Hora de urgencia o fuera de horario">−</button>
+          <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de horas: Hora de urgencia o fuera de horario">
+          <button type="button" data-d="1" aria-label="Agregar una hora: Hora de urgencia o fuera de horario">+</button>
         </div>
       </div>
       </div>
@@ -534,9 +601,10 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
         <h3>Tu estimación</h3>
         <ul class="sum-lines" id="sumLines"><li class="empty">Todavía no elegiste ningún servicio.</li></ul>
         <div class="sum-total">
-          <small>Total estimado por mes</small>
+          <small>Total estimado por mes · precios sin IVA</small>
           <strong id="sumTotal">—</strong>
           <div class="sum-min" id="sumMin"></div>
+          <div class="sum-min sum-hrs" id="sumHrs"></div>
         </div>
         <a class="btn btn-blue" id="sumBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">
           <svg class="ico ico-fill" style="width:18px;height:18px"><use href="#i-wa"/></svg>Pedir presupuesto
@@ -546,7 +614,13 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
         </a>
         <button type="button" class="calc-reset" id="calcReset">Reiniciar</button>
         <p class="calc-note" id="calcNote"></p>
+        <div class="calc-proj">
+          <h4>A presupuestar</h4>
+          <p>Instalación de cámaras y alarmas, redes y cableado nuevo, domótica, migraciones y bases de datos.</p>
+          <a class="go2" href="https://wa.me/5491140544626?text=Hola,%20quiero%20un%20presupuesto%20para%20un%20proyecto" target="_blank" rel="noopener">Pedir presupuesto del proyecto →</a>
+        </div>
       </aside>
+    </div>
     </div>
   </div>
 </section>
@@ -723,9 +797,19 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 // cuando salga una tabla nueva, cambiá solo estos números.
 const COTIZADOR = {
   moneda: 'ARS',            // 'USD' o 'ARS'
-  abonoMinimo: 0,           // abono mínimo mensual (0 = sin mínimo)
-  valorHoraMaximo: 150000,  // tope por hora: ninguna tarifa del cotizador lo supera
-  nota: 'Valores de referencia. No incluyen hardware, licencias ni trabajos de instalación.',
+  abonoMinimo: 160000,      // abono mínimo mensual (0 = sin mínimo)
+  vigencia: 'diciembre 2026', // actualizalo cada vez que cambies los precios
+  valorHoraMaximo: 130000,  // tope por hora: ninguna tarifa del cotizador lo supera
+  nota: 'Precios sin IVA. Valores de referencia: no incluyen hardware, licencias ni trabajos de instalación.',
+  // Descuentos sobre el abono mensual (no aplican a las horas para situaciones específicas).
+  // Por cantidad: según las unidades de cada servicio. Por combo: según cuántos servicios distintos se contraten.
+  // Se suman, pero nunca superan descuentoMaximo.
+  descuentos: {
+    cantidad: [ { desde: 5, pct: 5 }, { desde: 10, pct: 8 }, { desde: 20, pct: 10 } ],
+    combo:    [ { desde: 2, pct: 3 }, { desde: 3, pct: 5 } ],
+    fueraDelCombo: ['cam'],   // servicios que no cuentan para el combo (agregar 1 cámara no sube el descuento de todo)
+    descuentoMaximo: 15
+  },
   whatsapp: '5491140544626',
   email: 'info@rlm.com.ar',
   valoresHora: {
@@ -740,8 +824,10 @@ const COTIZADOR = {
     bkp:  { horas: 0.25, rol: 'adminRedesSO',    unidad: 'equipo',   unidades: 'equipos' },
     red:  { horas: 1.50, rol: 'adminRedesSO',    unidad: 'sede',     unidades: 'sedes' },
     cam:  { horas: 0.10, rol: 'tecnicoHardware', unidad: 'cámara',   unidades: 'cámaras' },
-    // Situaciones específicas: se cobra por hora, como máximo valorHoraMaximo.
-    esp:  { porHora: true, unidad: 'hora', unidades: 'horas' }
+    // Horas sueltas: precio fijo por hora (nunca más que valorHoraMaximo). No llevan descuento.
+    hrem: { porHora: true, precio: 60000,  unidad: 'hora', unidades: 'horas' },
+    hpre: { porHora: true, precio: 80000,  unidad: 'hora', unidades: 'horas' },
+    hurg: { porHora: true, precio: 130000, unidad: 'hora', unidades: 'horas' }
   }
 };
 // Precio por unidad (redondeado a $100). Si preferís poner un precio fijo, agregá "precio: 12000" al servicio.
@@ -756,14 +842,14 @@ Object.values(COTIZADOR.servicios).forEach(s => {
   const fmt = n => (C.moneda === 'USD' ? 'US$ ' : '$ ') + Math.round(n).toLocaleString('es-AR');
   const rows = [...document.querySelectorAll('.calc-row')];
   const lines = document.getElementById('sumLines'), total = document.getElementById('sumTotal');
-  const minEl = document.getElementById('sumMin'), btn = document.getElementById('sumBtn'), mail = document.getElementById('sumMail');
-  document.getElementById('calcNote').textContent = C.nota;
+  const minEl = document.getElementById('sumMin'), hrsEl = document.getElementById('sumHrs'), btn = document.getElementById('sumBtn'), mail = document.getElementById('sumMail');
+  document.getElementById('calcNote').textContent = C.nota + ' Vigentes ' + C.vigencia + '.';
 
   rows.forEach(r => {
     const s = C.servicios[r.dataset.id];
     if (!s) { r.remove(); return; }
     r.querySelector('[data-pu]').textContent = s.porHora
-      ? 'Hasta ' + fmt(s.precio) + ' por hora'
+      ? fmt(s.precio) + ' por hora'
       : fmt(s.precio) + ' por ' + s.unidad + ' / mes';
     const inp = r.querySelector('input');
     r.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -774,40 +860,76 @@ Object.values(COTIZADOR.servicios).forEach(s => {
   });
 
   function update() {
-    let sum = 0, items = [];
+    const D = C.descuentos || { cantidad: [], combo: [], descuentoMaximo: 0 };
+    const tramo = (lista, n) => (lista || []).reduce((p, t) => n >= t.desde ? Math.max(p, t.pct) : p, 0);
+    const qty = r => Math.max(0, Math.min(999, parseInt(r.querySelector('input').value) || 0));
+    const nServicios = rows.filter(r => {
+      const s = C.servicios[r.dataset.id];
+      return s && !s.porHora && !(D.fueraDelCombo || []).includes(r.dataset.id) && qty(r) > 0;
+    }).length;
+    const pctCombo = tramo(D.combo, nServicios);
+    // abono = servicios mensuales; horas = horas sueltas (se cobran al usarse, fuera del total mensual)
+    let bruto = 0, ahorro = 0, sum = 0, horas = 0;
+    const abono = [], hs = [];
     rows.forEach(r => {
       const s = C.servicios[r.dataset.id]; if (!s) return;
-      const q = Math.max(0, Math.min(999, parseInt(r.querySelector('input').value) || 0));
+      const q = qty(r);
       r.classList.toggle('on', q > 0);
-      if (q > 0) {
-        const sub = q * s.precio; sum += sub;
-        items.push({ name: r.querySelector('h3').textContent, q, u: q === 1 ? s.unidad : s.unidades, sub, tope: !!s.porHora });
-      }
+      if (!q) return;
+      const lista = q * s.precio;
+      const it = { name: r.querySelector('h3').textContent, q, u: q === 1 ? s.unidad : s.unidades, sub: lista, pct: 0 };
+      if (s.porHora) { horas += lista; hs.push(it); return; }
+      it.pct = Math.min(D.descuentoMaximo || 0, tramo(D.cantidad, q) + pctCombo);
+      const neto = Math.round(lista * (1 - it.pct / 100));
+      bruto += lista; ahorro += lista - neto; sum += neto;
+      abono.push(it);
     });
-    lines.innerHTML = '';
-    if (!items.length) {
+    const li = (txt, val, cls) => {
+      const l = document.createElement('li'); if (cls) l.className = cls;
+      const a = document.createElement('span'), b = document.createElement('span');
+      a.textContent = txt; b.textContent = val; l.append(a, b); lines.appendChild(l);
+    };
+    lines.innerHTML = ''; hrsEl.textContent = ''; hrsEl.classList.remove('show');
+    if (!abono.length && !hs.length) {
       lines.innerHTML = '<li class="empty">Todavía no elegiste ningún servicio.</li>';
       total.textContent = '—'; minEl.classList.remove('show');
       btn.setAttribute('aria-disabled', 'true'); btn.href = '#';
       mail.setAttribute('aria-disabled', 'true'); mail.href = 'mailto:' + C.email;
       mail.dataset.subject = ''; mail.dataset.body = ''; return;
     }
-    items.forEach(i => {
-      const li = document.createElement('li');
-      const a = document.createElement('span'), b = document.createElement('span');
-      a.textContent = i.name + ' · ' + i.q + ' ' + i.u; b.textContent = (i.tope ? 'hasta ' : '') + fmt(i.sub);
-      li.append(a, b); lines.appendChild(li);
-    });
-    const final = Math.max(sum, C.abonoMinimo || 0);
-    const conTope = items.some(i => i.tope);
-    total.innerHTML = ''; total.append((conTope ? 'hasta ' : '') + fmt(final) + ' ');
-    const em = document.createElement('em'); em.textContent = '/ mes'; total.appendChild(em);
-    const usaMin = C.abonoMinimo && sum < C.abonoMinimo;
-    minEl.textContent = usaMin ? 'Se aplica el abono mínimo de ' + fmt(C.abonoMinimo) + ' por mes.' : '';
-    minEl.classList.toggle('show', !!usaMin);
+    abono.forEach(i => li(i.name + ' · ' + i.q + ' ' + i.u, fmt(i.sub)));
+    const usaMin = abono.length && C.abonoMinimo && sum < C.abonoMinimo;
+    if (ahorro > 0 || usaMin) li('Subtotal', fmt(bruto), 'sub');
+    if (ahorro > 0) {
+      const pcts = [...new Set(abono.filter(i => i.pct > 0).map(i => i.pct))].sort((x, y) => x - y);
+      li('Descuento' + (pctCombo ? ' por combo' + (pcts.some(p => p > pctCombo) ? ' y cantidad' : '') : ' por cantidad') +
+        ' (' + (pcts.length > 1 ? pcts[0] + '–' + pcts[pcts.length - 1] : pcts[0]) + '%)', '− ' + fmt(ahorro), 'disc');
+    }
+    const final = abono.length ? Math.max(sum, C.abonoMinimo || 0) : 0;
+    total.innerHTML = '';
+    if (abono.length) {
+      total.append(fmt(final) + ' ');
+      const em = document.createElement('em'); em.textContent = '/ mes'; total.appendChild(em);
+    } else total.textContent = '—';
+    if (hs.length) {
+      hrsEl.textContent = (abono.length ? 'Además, horas sueltas: ' : 'Horas sueltas: ') +
+        hs.map(i => i.q + ' ' + i.u + ' ' + i.name.replace(/^Hora de /, '').replace(/^soporte /, '')).join(', ') +
+        ' = ' + fmt(horas) + ' (se cobran al usarse).';
+      hrsEl.classList.add('show');
+    }
+    const prox = (D.combo || []).find(t => t.desde > nServicios);
+    const tips = [];
+    if (usaMin) tips.push('Se aplica el abono mínimo de ' + fmt(C.abonoMinimo) + ' por mes.');
+    if (prox && nServicios > 0) tips.push('Sumá ' + (prox.desde - nServicios === 1 ? 'un servicio más' : (prox.desde - nServicios) + ' servicios más') +
+      ' y el combo pasa a ' + prox.pct + '% de descuento.');
+    minEl.textContent = tips.join(' ');
+    minEl.classList.toggle('show', tips.length > 0);
+    const linea = i => '• ' + i.name + ': ' + i.q + ' ' + i.u + (i.pct ? ' (' + i.pct + '% off)' : '');
     const msg = 'Hola, quiero un presupuesto. Usé el cotizador de la web:\n' +
-      items.map(i => '• ' + i.name + ': ' + i.q + ' ' + i.u).join('\n') +
-      '\nEstimación: ' + (conTope ? 'hasta ' : '') + fmt(final) + ' / mes';
+      (abono.length ? abono.map(linea).join('\n') + (ahorro > 0 ? '\nDescuento: − ' + fmt(ahorro) : '') +
+        '\nAbono estimado: ' + fmt(final) + ' / mes' : '') +
+      (hs.length ? (abono.length ? '\n' : '') + hs.map(linea).join('\n') + '\nHoras sueltas: ' + fmt(horas) : '') +
+      '\nPrecios sin IVA, vigentes ' + C.vigencia + '.';
     btn.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
     btn.setAttribute('aria-disabled', 'false');
     const body = msg + '\n\nEmpresa:\nTeléfono:\n';
@@ -817,6 +939,7 @@ Object.values(COTIZADOR.servicios).forEach(s => {
     mail.dataset.body = body;
     mail.setAttribute('aria-disabled', 'false');
   }
+
 
   document.getElementById('calcReset').addEventListener('click', () => {
     rows.forEach(r => r.querySelector('input').value = 0); update();
@@ -868,6 +991,22 @@ Object.values(COTIZADOR.servicios).forEach(s => {
 
   document.getElementById('mailX').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+
+// Cotizador plegable: oculto hasta que se hace clic
+(() => {
+  const btn = document.getElementById('calcBtn'), wrap = document.getElementById('calcWrap'), txt = document.getElementById('calcBtnTxt');
+  const set = open => {
+    wrap.hidden = !open; btn.setAttribute('aria-expanded', open);
+    txt.textContent = open ? 'Ocultar cotizador' : 'Abrir cotizador';
+  };
+  btn.addEventListener('click', () => {
+    const open = wrap.hidden; set(open);
+    if (!open) document.getElementById('cotizador').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  // El link "Cotizador" del menú lo abre
+  document.querySelectorAll('a[href="#cotizador"]').forEach(a => a.addEventListener('click', () => set(true)));
+  if (location.hash === '#cotizador') set(true);
 })();
 
 document.getElementById('year').textContent = new Date().getFullYear();
