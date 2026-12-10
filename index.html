@@ -524,7 +524,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="pc">
         <span class="ci2"><svg class="ico"><use href="#i-monitor"/></svg></span>
-        <div class="calc-info"><h3>Mantenimiento de PCs y notebooks</h3><p>Mantenimiento preventivo, actualizaciones y soporte.</p><div class="pu" data-pu>$ 31.200 por equipo / mes</div></div>
+        <div class="calc-info"><h3>Mantenimiento de PCs y notebooks</h3><p>Mantenimiento preventivo, actualizaciones y soporte.</p><div class="pu" data-pu>$ 40.000 por equipo / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Mantenimiento de PCs y notebooks">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de equipos: Mantenimiento de PCs y notebooks">
@@ -560,7 +560,7 @@ footer{padding:48px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
       </div>
       <div class="calc-row" data-id="cam">
         <span class="ci2"><svg class="ico"><use href="#i-shield"/></svg></span>
-        <div class="calc-info"><h3>Mantenimiento de cámaras y alarmas</h3><p>Revisión de equipos, grabación y acceso remoto.</p><div class="pu" data-pu>$ 4.500 por cámara / mes</div></div>
+        <div class="calc-info"><h3>Mantenimiento de cámaras y alarmas</h3><p>Revisión de equipos, grabación y acceso remoto.</p><div class="pu" data-pu>$ 9.900 por cámara / mes</div></div>
         <div class="step-in">
           <button type="button" data-d="-1" aria-label="Quitar uno: Mantenimiento de cámaras y alarmas">−</button>
           <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad de cámaras: Mantenimiento de cámaras y alarmas">
@@ -819,11 +819,11 @@ const COTIZADOR = {
   },
   servicios: {
     m365: { horas: 0.10, rol: 'adminRedesSO',    unidad: 'usuario',  unidades: 'usuarios' },
-    pc:   { horas: 0.40, rol: 'soporte',         unidad: 'equipo',   unidades: 'equipos' },
+    pc:   { precio: 40000, unidad: 'equipo',   unidades: 'equipos' },   // ← PRECIO PC / notebook
     srv:  { horas: 2.00, rol: 'adminRedesSO',    unidad: 'servidor', unidades: 'servidores' },
     bkp:  { horas: 0.25, rol: 'adminRedesSO',    unidad: 'equipo',   unidades: 'equipos' },
     red:  { horas: 1.50, rol: 'adminRedesSO',    unidad: 'sede',     unidades: 'sedes' },
-    cam:  { horas: 0.10, rol: 'tecnicoHardware', unidad: 'cámara',   unidades: 'cámaras' },
+    cam:  { precio: 9900,  unidad: 'cámara',   unidades: 'cámaras' },   // ← PRECIO cámara
     // Horas sueltas: precio fijo por hora (nunca más que valorHoraMaximo). No llevan descuento.
     hrem: { porHora: true, precio: 60000,  unidad: 'hora', unidades: 'horas' },
     hpre: { porHora: true, precio: 80000,  unidad: 'hora', unidades: 'horas' },
